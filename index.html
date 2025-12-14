@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Портфолио — Веб-разработчик</title>
+
+  <!-- Подключение CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <div class="logo">WD</div>
+      <div>
+        <strong>Чупахина Зарина</strong><br>
+        <small>Frontend разработчик</small>
+      </div>
+    </div>
+
+    <nav>
+      <button class="menu-toggle" onclick="toggleMenu(this)">Меню ☰</button>
+      <ul id="mainNav">
+        <li><a href="#about">Обо мне</a></li>
+        <li><a href="#projects">Проекты</a></li>
+        <li><a href="#contact" class="cta">Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <div>
+    <h1>Создаю красивые и живые сайты</h1>
+    <p>Современный дизайн, анимации и адаптивность.</p>
+  </div>
+
+  <div class="card">
+    <h3>Контакты</h3>
+    <p>Email: alex@site.example</p>
+    <p>Телефон: +996 705 32 42 11</p>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Проекты</h2>
+  <div class="gallery">
+    <img src="https://picsum.photos/600/400?1" data-src="https://picsum.photos/1200/800?1">
+    <img src="https://picsum.photos/600/400?2" data-src="https://picsum.photos/1200/800?2">
+    <img src="https://picsum.photos/600/400?3" data-src="https://picsum.photos/1200/800?3">
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Связаться</h2>
+  <div class="card">
+    <input placeholder="Имя"><br><br>
+    <input placeholder="Email"><br><br>
+    <textarea placeholder="Сообщение"></textarea><br><br>
+    <button class="cta">Отправить</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 2025 — Живой сайт с анимацией 🐶🌿
+</footer>
+
+<!-- Puppy -->
+<div id="puppy">🐶</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="this.style.display='none'">
+  <img id="lightboxImg">
+</div>
+
+<script>
+function toggleMenu(btn){
+  const nav=document.getElementById('mainNav');
+  nav.style.display=nav.style.display==='flex'?'none':'flex';
+
+  const puppy=document.getElementById('puppy');
+  puppy.classList.remove('puppy-jump');
+  void puppy.offsetWidth;
+  puppy.classList.add('puppy-jump');
+}
+
+document.querySelectorAll('.gallery img').forEach(img=>{
+  img.onclick=()=>{
+    document.getElementById('lightboxImg').src=img.dataset.src;
+    document.getElementById('lightbox').style.display='flex';
+  }
+});
+</script>
+
+</body>
+</html>
